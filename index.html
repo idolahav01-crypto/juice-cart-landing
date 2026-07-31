@@ -62,7 +62,7 @@
     position:relative;
   }
   nav a::after{
-    content:""; position:absolute; right:0; bottom:-4px; width:0; height:2px;
+    content:""; position:absolute; inset-inline-end:0; bottom:-4px; width:0; height:2px;
     background:var(--orange); transition:width .25s ease;
   }
   nav a:hover::after{width:100%;}
@@ -94,7 +94,7 @@
   }
   .b1{width:140px;height:140px;background:var(--lime);top:12%;right:8%;animation-delay:0s;}
   .b2{width:90px;height:90px;background:var(--pink);bottom:15%;left:10%;animation-delay:1.2s;}
-  .b3{width:60px;height:60px;background:var(--orange);top:20%;left:14%;animation-delay:.5s;}
+  .b3{width:60px;height:60px;background:var(--orange);top:20%;inset-inline-start:14%;animation-delay:.5s;}
   .b4{width:110px;height:110px;background:var(--purple);bottom:10%;right:12%;opacity:.7;animation-delay:2s;}
   @keyframes float{
     0%,100%{transform:translateY(0) rotate(0deg);}
@@ -133,6 +133,13 @@
   }
   .btn:hover{ transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--ink); }
   .btn:active{ transform:translate(0,0); box-shadow:2px 2px 0 var(--ink); }
+  .btn:focus-visible, .nav-cta:focus-visible, nav a:focus-visible, .social-row a:focus-visible{
+    outline:3px solid var(--orange-deep);
+    outline-offset:3px;
+  }
+  .btn:disabled, .btn[aria-disabled="true"]{
+    opacity:.5; cursor:not-allowed; box-shadow:none; transform:none;
+  }
   .btn-solid{ background:var(--orange); color:var(--ink); }
   .btn-ghost{ background:transparent; color:var(--ink); }
 
@@ -275,6 +282,7 @@
 </head>
 <body>
 
+<a href="#menu" class="skip-link">דלג לתוכן העמוד</a>
 <nav>
   <div class="logo"><span>🍊</span> מיצי הפינה</div>
   <ul>
@@ -284,6 +292,7 @@
   </ul>
   <a href="#location" class="nav-cta">בואו לשתות</a>
 </nav>
+<button type="button" class="a11y-toggle" aria-label="מצב ניגודיות גבוהה" onclick="document.body.classList.toggle('high-contrast')">◐</button>
 
 <section class="hero">
   <div class="blob b1"></div>
