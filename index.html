@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מיצי הרחוב | סחוט טרי, כל בוקר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Suez+One&family=Heebo:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#ff6b1a;
+    --orange-deep:#e0470a;
+    --lime:#c6d94a;
+    --cream:#fff6e6;
+    --ink:#1f1408;
+    --pink:#ff4d7d;
+    --purple:#5b2a86;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Heebo',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Suez One', serif;
+    line-height:1.05;
+  }
+
+  /* grain overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:var(--cream);
+    border-bottom:3px solid var(--ink);
+  }
+  .logo{
+    font-family:'Suez One',serif;
+    font-size:1.6rem;
+    color:var(--orange-deep);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo span{font-size:1.8rem;}
+  nav ul{list-style:none; display:flex; gap:32px;}
+  nav a{
+    color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem;
+    position:relative;
+  }
+  nav a::after{
+    content:""; position:absolute; right:0; bottom:-4px; width:0; height:2px;
+    background:var(--orange); transition:width .25s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--ink); color:var(--cream)!important; padding:10px 20px;
+    border-radius:999px; font-weight:800;
+  }
+  .nav-cta::after{display:none;}
+  @media(max-width:800px){ nav ul{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    padding:8vh 6vw 10vh;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,107,26,.35), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(255,77,125,.3), transparent 45%),
+      var(--cream);
+    overflow:hidden;
+  }
+  .blob{
+    position:absolute; border-radius:50%;
+    filter:blur(2px);
+    opacity:.9;
+    animation:float 7s ease-in-out infinite;
+  }
+  .b1{width:140px;height:140px;background:var(--lime);top:12%;right:8%;animation-delay:0s;}
+  .b2{width:90px;height:90px;background:var(--pink);bottom:15%;left:10%;animation-delay:1.2s;}
+  .b3{width:60px;height:60px;background:var(--orange);top:20%;left:14%;animation-delay:.5s;}
+  .b4{width:110px;height:110px;background:var(--purple);bottom:10%;right:12%;opacity:.7;animation-delay:2s;}
+  @keyframes float{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-25px) rotate(8deg);}
+  }
+  .hero-inner{position:relative; z-index:2; max-width:900px;}
+  .kicker{
+    display:inline-block; background:var(--ink); color:var(--cream);
+    padding:8px 18px; border-radius:999px; font-weight:800; font-size:.85rem;
+    letter-spacing:.05em; margin-bottom:28px;
+    transform:rotate(-2deg);
+  }
+  .hero h1{
+    font-size:clamp(3rem, 9vw, 7rem);
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--orange-deep);
+    text-decoration:underline wavy var(--pink) 4px;
+    text-underline-offset:10px;
+  }
+  .hero p{
+    font-size:clamp(1.1rem,2.4vw,1.4rem);
+    max-width:560px; margin:0 auto 40px;
+    opacity:.85;
+  }
+  .hero-actions{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    font-family:'Heebo',sans-serif; font-weight:800; font-size:1.05rem;
+    padding:16px 34px; border-radius:999px; border:3px solid var(--ink);
+    cursor:pointer; text-decoration:none; display:inline-block;
+    transition:transform .2s ease, box-shadow .2s ease;
+    box-shadow:5px 5px 0 var(--ink);
+  }
+  .btn:hover{ transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--ink); }
+  .btn:active{ transform:translate(0,0); box-shadow:2px 2px 0 var(--ink); }
+  .btn-solid{ background:var(--orange); color:var(--ink); }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+
+  .marquee{
+    position:relative; z-index:2;
+    margin-top:70px;
+    background:var(--ink); color:var(--cream);
+    padding:14px 0; overflow:hidden;
+    transform:rotate(-1deg);
+    width:110%; margin-right:-5%;
+  }
+  .marquee-track{
+    display:flex; gap:40px; white-space:nowrap;
+    animation:scroll 18s linear infinite;
+    font-family:'Suez One',serif; font-size:1.3rem;
+  }
+  .marquee-track span{ display:flex; align-items:center; gap:12px; }
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTION TITLES ---------- */
+  .section{ padding:110px 6vw; position:relative; }
+  .section-title{
+    font-size:clamp(2.2rem,5vw,3.5rem);
+    text-align:center;
+    margin-bottom:14px;
+  }
+  .section-sub{
+    text-align:center; opacity:.7; max-width:560px; margin:0 auto 60px;
+    font-size:1.05rem;
+  }
+
+  /* ---------- MENU ---------- */
+  .menu{ background:var(--ink); color:var(--cream); }
+  .menu .section-title, .menu .section-sub{ color:var(--cream); }
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+    max-width:1200px; margin:0 auto;
+  }
+  .juice-card{
+    background:rgba(255,246,230,.05);
+    border:2px solid rgba(255,246,230,.15);
+    border-radius:24px;
+    padding:30px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .juice-card:hover{ transform:translateY(-8px); border-color:var(--orange); }
+  .juice-card .icon{
+    width:64px;height:64px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:2rem; margin-bottom:20px;
+  }
+  .juice-card h3{ font-size:1.5rem; margin-bottom:8px; }
+  .juice-card p{ opacity:.65; font-size:.95rem; margin-bottom:20px; line-height:1.6;}
+  .juice-card .price{
+    font-family:'Suez One',serif; font-size:1.6rem; color:var(--orange);
+  }
+  .c1 .icon{ background:var(--orange); }
+  .c2 .icon{ background:var(--pink); }
+  .c3 .icon{ background:var(--lime); color:var(--ink);}
+  .c4 .icon{ background:var(--purple); }
+  .c5 .icon{ background:var(--orange-deep); }
+  .c6 .icon{ background:var(--lime); color:var(--ink);}
+
+  /* ---------- ABOUT / STORY ---------- */
+  .about{
+    display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;
+    max-width:1200px; margin:0 auto;
+  }
+  .about-visual{
+    aspect-ratio:1/1; border-radius:32px;
+    background:
+      radial-gradient(circle at 30% 30%, var(--pink), transparent 60%),
+      radial-gradient(circle at 70% 70%, var(--orange), transparent 60%),
+      var(--purple);
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:14px 14px 0 var(--ink);
+  }
+  .about-visual .cup{
+    font-size:8rem;
+    filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));
+    animation:wiggle 4s ease-in-out infinite;
+  }
+  @keyframes wiggle{ 0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);} }
+  .about-text h2{ font-size:clamp(2rem,4vw,3rem); margin-bottom:22px; }
+  .about-text p{ font-size:1.1rem; line-height:1.8; opacity:.8; margin-bottom:18px; }
+  .stat-row{ display:flex; gap:34px; margin-top:36px; }
+  .stat b{ display:block; font-family:'Suez One',serif; font-size:2.2rem; color:var(--orange-deep); }
+  .stat span{ font-size:.85rem; opacity:.65; }
+  @media(max-width:850px){ .about{ grid-template-columns:1fr; } }
+
+  /* ---------- LOCATION ---------- */
+  .location{
+    background:var(--lime);
+    text-align:center;
+  }
+  .location .section-title{ color:var(--ink); }
+  .cart-card{
+    max-width:640px; margin:0 auto;
+    background:var(--cream);
+    border:3px solid var(--ink);
+    border-radius:28px;
+    padding:44px;
+    box-shadow:10px 10px 0 var(--ink);
+  }
+  .cart-card .map-emoji{ font-size:3rem; margin-bottom:16px;}
+  .hours-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px 30px;
+    max-width:360px; margin:26px auto 0; text-align:right; font-weight:600;
+  }
+  .hours-grid span:nth-child(even){ color:var(--orange-deep); font-family:'Suez One',serif; }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{
+    background:var(--ink); color:var(--cream);
+    padding:80px 6vw 40px; text-align:center;
+  }
+  footer h2{ font-size:clamp(2rem,5vw,3.2rem); margin-bottom:20px; }
+  footer p{ opacity:.7; margin-bottom:36px; }
+  .footer-bottom{
+    margin-top:60px; padding-top:24px; border-top:1px solid rgba(255,246,230,.15);
+    font-size:.85rem; opacity:.5;
+  }
+  .social-row{ display:flex; gap:16px; justify-content:center; margin-top:30px;}
+  .social-row a{
+    width:48px;height:48px;border-radius:50%;
+    border:2px solid var(--cream); color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    text-decoration:none; font-size:1.2rem;
+    transition:.2s;
+  }
+  .social-row a:hover{ background:var(--orange); border-color:var(--orange); color:var(--ink); }
+
+  ::selection{ background:var(--orange); color:var(--ink); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>🍊</span> מיצי הפינה</div>
+  <ul>
+    <li><a href="#menu">התפריט</a></li>
+    <li><a href="#about">הסיפור</a></li>
+    <li><a href="#location">איפה מוצאים אותנו</a></li>
+  </ul>
+  <a href="#location" class="nav-cta">בואו לשתות</a>
+</nav>
+
+<section class="hero">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="hero-inner">
+    <span class="kicker">עגלת רחוב • סחיטה חיה • 0% תוספות</span>
+    <h1>מיץ טרי<br>ישר <em>מהפרי</em> לכוס</h1>
+    <p>עגלה קטנה בפינת הרחוב, פרי אמיתי, סחיטה מול העיניים שלכם. בלי סוכר, בלי שטויות — רק טעם.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-solid">לתפריט המיצים 🍹</a>
+      <a href="#location" class="btn btn-ghost">איפה העגלה עכשיו? 📍</a>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>🍊 תפוז סחוט טרי</span><span>🍓 תות בננה</span><span>🥭 מנגו פסיפלורה</span><span>🍏 ירוק דטוקס</span><span>🍉 אבטיח נענע</span>
+      <span>🍊 תפוז סחוט טרי</span><span>🍓 תות בננה</span><span>🥭 מנגו פסיפלורה</span><span>🍏 ירוק דטוקס</span><span>🍉 אבטיח נענע</span>
+    </div>
+  </div>
+</section>
+
+<section class="section menu" id="menu">
+  <h2 class="section-title">התפריט שלנו</h2>
+  <p class="section-sub">כל כוס נסחטת לפי הזמנה. אין מקררים, אין אבקות — רק פרי שהגיע הבוקר מהשוק.</p>
+  <div class="menu-grid">
+    <div class="juice-card c1">
+      <div class="icon">🍊</div>
+      <h3>תפוז קלאסי</h3>
+      <p>תפוזי סחיטה עסיסיים, קר וסחוט ברגע ההזמנה.</p>
+      <div class="price">₪15</div>
+    </div>
+    <div class="juice-card c2">
+      <div class="icon">🍓</div>
+      <h3>תות־בננה</h3>
+      <p>תותים טריים עם בננה קרה, קרמי ומתוק בול.</p>
+      <div class="price">₪18</div>
+    </div>
+    <div class="juice-card c3">
+      <div class="icon">🍏</div>
+      <h3>ירוק דטוקס</h3>
+      <p>תפוח, מלפפון, נענע וג'ינג'ר - בעיטה של אנרגיה.</p>
+      <div class="price">₪19</div>
+    </div>
+    <div class="juice-card c4">
+      <div class="icon">🥭</div>
+      <h3>מנגו פסיפלורה</h3>
+      <p>טרופי, חמצמץ־מתוק, מרענן כמו חופשה קצרה.</p>
+      <div class="price">₪20</div>
+    </div>
+    <div class="juice-card c5">
+      <div class="icon">🍉</div>
+      <h3>אבטיח־נענע</h3>
+      <p>הכי קריר שיש בקיץ. אבטיח טרי עם נענע קפואה.</p>
+      <div class="price">₪17</div>
+    </div>
+    <div class="juice-card c6">
+      <div class="icon">🍋</div>
+      <h3>לימונדה ורדים</h3>
+      <p>לימון סחוט, מעט דבש ומים ורדים - קלאסיקה מחודשת.</p>
+      <div class="price">₪16</div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="about-visual"><div class="cup">🥤</div></div>
+  <div class="about-text">
+    <h2>סיפור העגלה</h2>
+    <p>הכל התחיל מעגלת יד אחת ותפוזים שהבאתי מהשוק בבוקר. היום, אחרי שנתיים ברחוב, אנחנו מכירים כמעט את כל השכונה בשם — ואת ההזמנה הקבועה שלהם.</p>
+    <p>אנחנו סוחטים כל כוס לפי הזמנה, בלי לשמור מיץ מוכן במקרר. ככה זה תמיד טרי, תמיד חי, ותמיד קצת שונה - בדיוק כמו הפרי שהגיע באותו בוקר.</p>
+    <div class="stat-row">
+      <div class="stat"><b>100%</b><span>פרי טבעי</span></div>
+      <div class="stat"><b>0₪</b><span>סוכר מוסף</span></div>
+      <div class="stat"><b>2</b><span>שנים ברחוב</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section location" id="location">
+  <h2 class="section-title">איפה מוצאים אותנו</h2>
+  <p class="section-sub" style="color:var(--ink)">חפשו את העגלה הכתומה עם השמשייה הפסים.</p>
+  <div class="cart-card">
+    <div class="map-emoji">📍</div>
+    <h3 style="font-family:'Suez One',serif; font-size:1.6rem; margin-bottom:6px;">פינת הרצל / השוק</h3>
+    <p style="opacity:.7;">ליד הכניסה הראשית לשוק, צד הצל 😎</p>
+    <div class="hours-grid">
+      <span>ראשון–חמישי</span><span>07:00–15:00</span>
+      <span>שישי</span><span>07:00–13:00</span>
+      <span>שבת</span><span>סגור 🌴</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>צמאים? בואו נסחט לכם משהו 🍊</h2>
+  <p>אפשר גם להזמין מראש בוואטסאפ ולקחת בלי לחכות בתור.</p>
+  <a href="https://wa.me/972500000000" class="btn btn-solid" style="background:var(--orange); color:var(--ink);">הזמנה בוואטסאפ 💬</a>
+  <div class="social-row">
+    <a href="#" aria-label="אינסטגרם">📷</a>
+    <a href="#" aria-label="פייסבוק">📘</a>
+    <a href="https://wa.me/972500000000" aria-label="וואטסאפ">💬</a>
+  </div>
+  <div class="footer-bottom">© 2026 מיצי הפינה · סחוט באהבה, כל בוקר מחדש</div>
+</footer>
+
+</body>
+</html>
